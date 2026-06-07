@@ -1,0 +1,106 @@
+# =============================================================================
+# terraform.tfvars.example — Non-secret environment configuration
+# Copy to terraform.tfvars and edit for your environment.
+# Do NOT commit terraform.tfvars if it contains internal network details.
+# =============================================================================
+
+# Global infrastructure defaults (individual VMs can override these)
+vsphere_datacenter    = "DC_NAME"
+vsphere_cluster       = "CLUSTER_NAME"
+vsphere_datastore     = "DATASTORE_NAME"
+vsphere_network       = "PORTGROUP_NAME"
+vsphere_template      = "TEMPLATE_NAME"
+vsphere_vm_folder     = null          # e.g. "vm/Production/Linux" or null for root
+vsphere_default_host  = null          # e.g. "esx01.example.local" or null for DRS
+
+# Global timeout defaults (minutes)
+clone_timeout              = 30
+customization_timeout      = 20
+wait_for_guest_net_timeout = 5
+
+# =============================================================================
+# VM definitions
+# =============================================================================
+virtual_machines = {
+
+  # ---------------------------------------------------------------------------
+  # Example VM 1 — minimal, all global defaults used
+  # ---------------------------------------------------------------------------
+  "web-01" = {
+    vm_name    = "web-01"
+    hostname   = "web-01"
+    domain     = "example.local"
+
+    ip_address   = "192.168.10.11"
+    netmask      = 24
+    gateway      = "192.168.10.1"
+    dns_servers  = ["192.168.10.2", "192.168.10.3"]
+    dns_suffixes = ["example.local"]
+
+    cpu              = 2
+    cores_per_socket = 2
+    ram              = 4096   # 4 GB
+
+    # disk0 (OS disk) is inherited from the template automatically
+    # No extra data disks for this VM
+  }
+
+  # ---------------------------------------------------------------------------
+  # Example VM 2 — custom cluster/datastore/host, 2 data disks, hotplug off
+  # ---------------------------------------------------------------------------
+  "db-01" = {
+    vm_name    = "db-01"
+    hostname   = "db-01"
+    domain     = "example.local"
+
+    # Override global infra for this VM
+    vsphere_cluster   = "DB-Cluster"
+    target_datastore  = "SSD-Datastore"
+    target_host       = "esx02.example.local"  # Pin to specific host
+    vsphere_vm_folder = "vm/Production/DB"
+
+    ip_address   = "192.168.10.21"
+    netmask      = 24
+    gateway      = "192.168.10.1"
+    dns_servers  = ["192.168.10.2"]
+
+    cpu              = 8
+    cores_per_socket = 4
+    cpu_hotplug      = false  # Disable for DB workloads
+    ram              = 16384  # 16 GB
+    ram_hotplug      = false
+
+    # disk0 (OS disk) is inherited from the template automatically
+
+    disk2_size_gb            = 200    # Data disk
+    disk2_storage_type_thin  = false
+    disk2_storage_type_eager = true
+
+    disk3_size_gb            = 100    # Log disk
+    disk3_storage_type_thin  = false
+    disk3_storage_type_eager = true
+  }
+
+  # ---------------------------------------------------------------------------
+  # Example VM 3 — different template, thin disks
+  # ---------------------------------------------------------------------------
+  "app-01" = {
+    vm_name  = "app-01"
+    hostname = "app-01"
+    domain   = "example.local"
+
+    template = "ubuntu-24.04-template"  # Override global template
+
+    ip_address   = "192.168.10.31"
+    netmask      = 24
+    gateway      = "192.168.10.1"
+    dns_servers  = ["192.168.10.2"]
+
+    cpu              = 4
+    cores_per_socket = 2
+    ram              = 8192  # 8 GB
+
+    # disk0 (OS disk) is inherited from the template automatically
+    disk2_size_gb = 50   # Optional data disk (thin)
+  }
+}

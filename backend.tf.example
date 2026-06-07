@@ -1,0 +1,29 @@
+# =============================================================================
+# backend.tf.example — Optional remote state backend
+# Rename to backend.tf and edit for your environment.
+# Store backend access keys in env vars or your CI/CD secret manager — not here.
+# =============================================================================
+
+terraform {
+  # ── S3-compatible backend (AWS S3, MinIO, etc.) ──────────────────────────
+  # backend "s3" {
+  #   bucket         = "my-opentofu-state"
+  #   key            = "vsphere/vms/terraform.tfstate"
+  #   region         = "us-east-1"
+  #   encrypt        = true                        # Encrypt state at rest
+  #   dynamodb_table = "opentofu-state-locks"      # Enable state locking
+  # }
+
+  # ── HashiCorp / Terraform Cloud ───────────────────────────────────────────
+  # backend "remote" {
+  #   organization = "my-org"
+  #   workspaces {
+  #     name = "vsphere-vms"
+  #   }
+  # }
+
+  # ── Local backend (default — no config needed, shown for clarity) ─────────
+  # backend "local" {
+  #   path = "terraform.tfstate"
+  # }
+}
