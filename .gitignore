@@ -1,0 +1,42 @@
+# =============================================================================
+# .gitignore — OpenTofu / Terraform vSphere project
+# =============================================================================
+
+# Secret and local variable files — NEVER commit these
+secrets.auto.tfvars
+*.auto.tfvars
+terraform.tfvars
+*.tfvars.local
+
+# State files — may contain sensitive data
+*.tfstate
+*.tfstate.*
+*.tfstate.backup
+
+# Plan files — may contain sensitive data
+*.tfplan
+*.plan
+
+# OpenTofu / Terraform working directories
+.terraform/
+.terraform.lock.hcl
+
+# Crash and debug logs
+crash.log
+crash.*.log
+*.log
+
+# Override files (local dev overrides)
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# macOS
+.DS_Store
+
+# Editor temp files
+*.swp
+*.swo
+.idea/
+.vscode/
