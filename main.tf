@@ -110,7 +110,7 @@ resource "vsphere_virtual_machine" "vm" {
 
   # ── Network interface ─────────────────────────────────────────────────────
   network_interface {
-    network_id   = data.vsphere_network.network[each.key].id
+    network_id = data.vsphere_network.network[each.key].id
     adapter_type = try(
       data.vsphere_virtual_machine.template[each.key].network_interface_types[0],
       "vmxnet3"
@@ -124,7 +124,7 @@ resource "vsphere_virtual_machine" "vm" {
     size             = data.vsphere_virtual_machine.template[each.key].disks[0].size
     eagerly_scrub    = data.vsphere_virtual_machine.template[each.key].disks[0].eagerly_scrub
     thin_provisioned = data.vsphere_virtual_machine.template[each.key].disks[0].thin_provisioned
-    keep_on_remove   = true  # Never delete the OS disk on destroy
+    keep_on_remove   = true # Never delete the OS disk on destroy
   }
 
   # ── Disk 1 (optional data disk) ───────────────────────────────────────────

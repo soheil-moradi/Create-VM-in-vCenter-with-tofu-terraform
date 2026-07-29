@@ -122,7 +122,7 @@ variable "virtual_machines" {
     vsphere_cluster    = optional(string)
     target_host        = optional(string) # Pin to a specific ESXi host; null = let DRS decide
     target_datastore   = optional(string)
-    network_adapter    = optional(string,"VM Network")
+    network_adapter    = optional(string, "VM Network")
     template           = optional(string)
     vsphere_vm_folder  = optional(string)
 
@@ -150,12 +150,12 @@ variable "virtual_machines" {
     # Disk 0 (OS disk) is fully inherited from the template — not configurable here.
 
     # ── Disk 1 (optional data disk) ──────────────────────────────────────
-    disk2_size_gb            = optional(number)  # null = no second disk
+    disk2_size_gb            = optional(number) # null = no second disk
     disk2_storage_type_thin  = optional(bool, true)
     disk2_storage_type_eager = optional(bool, false)
 
     # ── Disk 2 (optional third disk) ─────────────────────────────────────
-    disk3_size_gb            = optional(number)  # null = no third disk
+    disk3_size_gb            = optional(number) # null = no third disk
     disk3_storage_type_thin  = optional(bool, true)
     disk3_storage_type_eager = optional(bool, false)
   }))
@@ -197,8 +197,8 @@ variable "virtual_machines" {
   validation {
     condition = alltrue([
       for _, vm in var.virtual_machines :
-        can(regex("^(\\d{1,3}\\.){3}\\d{1,3}$", vm.ip_address)) &&
-        can(cidrhost("${vm.ip_address}/${vm.netmask}", 0))
+      can(regex("^(\\d{1,3}\\.){3}\\d{1,3}$", vm.ip_address)) &&
+      can(cidrhost("${vm.ip_address}/${vm.netmask}", 0))
     ])
     error_message = "ip_address must be a plain IPv4 host address (e.g. 192.168.1.10), not CIDR notation, and must form a valid combination with netmask."
   }
