@@ -1,4 +1,4 @@
-name: Terraform & OpenTofu Quality Check
+name: OpenTofu Quality Check
 
 on:
   push:
@@ -14,16 +14,14 @@ jobs:
     - name: Checkout repository
       uses: actions/checkout@v4
 
-    - name: Setup Terraform
-      uses: hashicorp/setup-terraform@v3
-      with:
-        terraform_version: "1.6.0"
+    - name: Setup OpenTofu
+      uses: opentofu/setup-opentofu@v1
 
-    - name: Check Terraform Formatting
-      run: terraform fmt -check
+    - name: Check OpenTofu Formatting
+      run: tofu fmt -check
 
-    - name: Initialize Terraform
-      run: terraform init -backend=false
+    - name: Initialize OpenTofu
+      run: tofu init -backend=false
 
-    - name: Validate Terraform Configuration
-      run: terraform validate
+    - name: Validate OpenTofu Configuration
+      run: tofu validate
